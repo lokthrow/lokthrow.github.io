@@ -1,20 +1,25 @@
 ---
 interface Props {
   name: string;
-  appStore: string;
-  googlePlay: string;
+  appStore?: string;
+  googlePlay?: string;
 }
 
 const { name, appStore, googlePlay } = Astro.props;
 ---
 
 <div class="stores">
-  <a href={appStore} target="_blank" rel="noopener">
-    <img src="/img/ic_app_store.webp" alt={`Descarga ${name} en App Store`} height="48" />
-  </a>
-  <a href={googlePlay} target="_blank" rel="noopener">
-    <img src="/img/ic_google_play.webp" alt={`Descarga ${name} en Google Play`} height="48" />
-  </a>
+  {appStore && (
+    <a href={appStore} target="_blank" rel="noopener">
+      <img src="/img/ic_app_store.webp" alt={`Descarga ${name} en App Store`} height="48" />
+    </a>
+  )}
+  {googlePlay && (
+    <a href={googlePlay} target="_blank" rel="noopener">
+      <img src="/img/ic_google_play.webp" alt={`Descarga ${name} en Google Play`} height="48" />
+    </a>
+  )}
+  {!appStore && !googlePlay && <p class="soon">Muy pronto en App Store y Google Play.</p>}
 </div>
 
 <style>
@@ -22,6 +27,14 @@ const { name, appStore, googlePlay } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+  }
+  .soon {
+    margin: 0;
+    padding: 10px 18px;
+    border: 1px dashed var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-weight: 600;
   }
   img {
     height: 48px;

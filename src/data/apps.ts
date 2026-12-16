@@ -8,11 +8,14 @@ export interface App {
   accent: string;
   tech: string[];
   features: { title: string; text: string }[];
-  appStore: string;
-  googlePlay: string;
+  /** Sin enlaces todavía: la app aún no está en las tiendas. */
+  appStore?: string;
+  googlePlay?: string;
   website?: string;
   privacy: string;
   credits?: string;
+  /** Todavía no está publicada. */
+  upcoming?: boolean;
 }
 
 export const apps: App[] = [
@@ -126,6 +129,46 @@ export const apps: App[] = [
     appStore: 'https://apps.apple.com/es/app/tdiary-diario-entrenamiento/id1484978288',
     googlePlay: 'https://play.google.com/store/apps/details?id=app.tdiary',
     privacy: '/apps/tdiary/privacidad',
+
+  },
+  {
+    slug: 'solarama',
+    name: 'Solarama',
+    tagline: 'El Sistema Solar de bolsillo, para niños curiosos.',
+    summary:
+      'Solarama enseña los planetas donde están de verdad hoy, calculados con los datos orbitales del JPL de la NASA. Con una manivela se viaja en el tiempo entre 1800 y 2100 y se ven moverse los planetas, las lunas y los cometas. Cada astro tiene fotos reales y curiosidades, y además se puede ver qué planetas hay esta noche en el cielo de tu ciudad, cuándo habrá eclipses y cómo estaba el cielo el día en que naciste. Sin anuncios, sin registro y sin conexión.',
+    icon: '/img/solarama-icon.webp',
+    screenshot: '/img/solarama-screen.webp',
+    accent: '#e3b23c',
+    tech: ['React Native', 'Expo', 'TypeScript', 'Cálculo astronómico', 'Sin conexión', 'Cinco idiomas'],
+    features: [
+      {
+        title: 'Una máquina del tiempo',
+        text: 'Gira la manivela y mira moverse los planetas, de un día a diez años de cada vez, entre 1800 y 2100.',
+      },
+      {
+        title: 'Esta noche y lo que viene',
+        text: 'Los planetas que se ven desde tu ciudad, las lluvias de estrellas, las lunas llenas y los planetas que se juntan.',
+      },
+      {
+        title: 'Eclipses',
+        text: 'Todos los eclipses de 1800 a 2100, con los que se ven desde tu ciudad, a qué hora y cuánto se tapa el Sol.',
+      },
+      {
+        title: 'Mi cumpleaños en el espacio',
+        text: 'La Luna y los planetas del día en que naciste, las vueltas que has dado al Sol y tu edad en otros planetas.',
+      },
+      {
+        title: 'Cometas y momentos de la historia',
+        text: 'El Halley y otros cuatro cometas con sus colas, y 22 fechas clave a las que viajar.',
+      },
+      {
+        title: 'Pensada para niños',
+        text: 'Sin anuncios ni datos recogidos, funciona sin internet y lo que sale de la app pide antes una pregunta para adultos.',
+      },
+    ],
+    privacy: '/apps/solarama/privacidad',
+    upcoming: true,
   },
 ];
 

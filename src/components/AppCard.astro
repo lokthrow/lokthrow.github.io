@@ -10,7 +10,7 @@ const { app } = Astro.props;
 
 <a href={`/apps/${app.slug}`} class="card" style={`--app-accent: ${app.accent}`}>
   <img src={app.icon} alt="" class="icon" width="64" height="64" loading="lazy" />
-  <h3>{app.name}</h3>
+  <h3>{app.name}{app.upcoming && <span class="soon">Próximamente</span>}</h3>
   <p class="muted">{app.tagline}</p>
   <ul class="tags">
     {app.tech.slice(0, 3).map((t) => <li>{t}</li>)}
@@ -43,6 +43,16 @@ const { app } = Astro.props;
   }
   h3 {
     margin: 0;
+  }
+  .soon {
+    margin-left: 10px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--app-accent);
+    color: #111;
+    font-size: 0.75rem;
+    font-weight: 700;
+    vertical-align: middle;
   }
   .tags {
     margin-top: auto;
