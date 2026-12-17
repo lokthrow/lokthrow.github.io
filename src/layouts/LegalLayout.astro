@@ -4,12 +4,14 @@ import Layout from './Layout.astro';
 interface Props {
   appName: string;
   slug: string;
+  /** Título de la pestaña; por defecto, el de la política de privacidad. */
+  title?: string;
 }
 
-const { appName, slug } = Astro.props;
+const { appName, slug, title = `Privacidad de ${appName}` } = Astro.props;
 ---
 
-<Layout title={`Privacidad de ${appName}`} description={`Política de privacidad y términos del servicio de ${appName}.`}>
+<Layout title={title} description={`Política de privacidad y términos del servicio de ${appName}.`}>
   <section class="section">
     <div class="container prose">
       <a href={`/apps/${slug}`} class="back">← {appName}</a>
